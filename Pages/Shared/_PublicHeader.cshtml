@@ -1,0 +1,33 @@
+@{
+    var currentPage = ViewContext.RouteData.Values["page"] as string;
+    var links = new (string Page, string Label, string? Fragment)[]
+    {
+        ("/Index", "Home", null),
+        ("/Index", "Services", "support"),
+        ("/Pricing", "Pricing", null),
+        ("/Faq", "FAQs", null),
+        ("/Contact", "Contact", null)
+    };
+    var isSignInPage = string.Equals(currentPage, "/Account/Signin", StringComparison.OrdinalIgnoreCase);
+    var isSignUpPage = string.Equals(currentPage, "/Account/SignUp", StringComparison.OrdinalIgnoreCase);
+}
+
+<header class="home-header" id="top">
+    <div class="landing-container home-header-inner">
+        <a class="home-brand" asp-page="/Index" aria-label="Couples Connect home">
+            <img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="" />
+            <span>Couples Connect</span>
+        </a>
+        <nav class="home-nav" aria-label="Main navigation">
+            @foreach (var link in links)
+            {
+                var isCurrent = link.Fragment is null && string.Equals(currentPage, link.Page, StringComparison.OrdinalIgnoreCase);
+                <a asp-page="@link.Page" asp-fragment="@link.Fragment" aria-current="@(isCurrent ? "page" : null)">@link.Label</a>
+            }
+            <div class="home-nav-actions">
+                <a class="home-nav-button home-nav-sign-in" asp-page="/Account/Signin" aria-current="@(isSignInPage ? "page" : null)">Sign in</a>
+                <a class="home-nav-button home-nav-sign-up" asp-page="/Account/SignUp" aria-current="@(isSignUpPage ? "page" : null)">Sign up</a>
+            </div>
+        </nav>
+    </div>
+</header>

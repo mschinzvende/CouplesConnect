@@ -1,0 +1,60 @@
+.public-page {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+.public-page-main {
+    flex: 1;
+}
+
+.public-page-main h1 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -.035em;
+}
+
+.public-page-main .landing-section, .public-pricing {
+    padding-block: clamp(36px, 7vw, 84px);
+}
+
+.public-page .home-footer {
+    margin-top: 0;
+}
+
+.public-pricing {
+    text-align: center;
+}
+
+.public-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+    gap: 18px;
+    max-width: 960px;
+    margin: 24px auto;
+}
+
+.public-pricing-card {
+    padding: 24px 18px;
+    border: 1px solid var(--landing-line);
+    border-radius: 12px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.public-pricing-card h2 {
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.public-pricing-card p:last-child {
+    margin-bottom: 0;
+}
+
+.public-price {
+    margin: 12px 0 6px;
+    color: var(--landing-purple-dark);
+    font-size: clamp(23px, 4vw, 32px);
+    font-weight: 800;
+}

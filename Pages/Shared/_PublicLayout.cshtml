@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Couples Connect</title>
+    <link rel="icon" type="image/svg+xml" href="~/theme/images/logo-mini.svg" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/theme/vendors/mdi/css/materialdesignicons.min.css" />
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/public-pages.css" asp-append-version="true" />
+</head>
+<body class="public-page">
+    <partial name="_PublicHeader" />
+    <main class="public-page-main">
+        @RenderBody()
+    </main>
+    <footer class="landing-container home-footer">
+        <a asp-page="/Privacy">Privacy Policy</a>
+        <a asp-page="/Contact">Contact</a>
+        <span>© @DateTime.UtcNow.Year Couples Connect</span>
+    </footer>
+</body>
+</html>

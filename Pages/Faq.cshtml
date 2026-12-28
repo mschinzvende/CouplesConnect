@@ -1,0 +1,80 @@
+@page
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Frequently asked questions";
+}
+
+<section class="landing-section landing-faq-section" id="faqs">
+    <div class="landing-container">
+        <div class="landing-section-heading landing-faq-heading">
+            <div>
+                <h1>Frequently asked questions</h1>
+            </div>
+            <p>Still unsure? Our team is here to help you choose a comfortable next step.</p>
+        </div>
+
+        <div class="landing-faq-layout">
+            <div class="landing-faq-category-card">
+                <span class="landing-card-icon"><i class="mdi mdi-help-circle-outline"></i></span>
+                <h3>New to Couples Connect?</h3>
+                <p>These are the things people most often want to know before creating an account or booking a session.</p>
+                <a asp-page="/Contact" class="landing-card-link">Ask a question <i class="mdi mdi-arrow-right"></i></a>
+            </div>
+
+            <div class="landing-faq-list">
+                <details class="landing-faq-item" open>
+                    <summary>How do I book a counselling session?<i class="mdi mdi-plus"></i></summary>
+                    <p>Visit the Services area after creating an account, then choose a service and a time slot that suits you.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>What if I need to cancel or reschedule?<i class="mdi mdi-plus"></i></summary>
+                    <p>You can cancel or reschedule up to 24 hours before your session without fees, through your account dashboard or by contacting us.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Are sessions confidential?<i class="mdi mdi-plus"></i></summary>
+                    <p>Yes. Counsellors follow strict professional ethics and privacy guidelines, and we design the platform to protect your personal information.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>How does the Blind Reflection Room work?<i class="mdi mdi-plus"></i></summary>
+                    <p>It enables anonymous, guided conversations outside your usual circle, helping you reflect on relationship experiences while keeping identifying information private from other participants.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>What payment methods do you accept?<i class="mdi mdi-plus"></i></summary>
+                    <p>We accept major credit cards, PayPal, and bank transfers. Payments are processed securely, and you will receive a receipt by email.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Do you offer refunds?<i class="mdi mdi-plus"></i></summary>
+                    <p>We offer a satisfaction guarantee. If you are not satisfied with your first session, contact us within 48 hours for a full refund.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>How many sessions do we need?<i class="mdi mdi-plus"></i></summary>
+                    <p>Many couples benefit from four to six sessions, but the programme can be tailored to your needs and timeline.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>When should we start pre-marital counselling?<i class="mdi mdi-plus"></i></summary>
+                    <p>Ideally, start three to six months before your wedding so you have time to work through important topics without last-minute pressure.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Is counselling valuable if we already live together?<i class="mdi mdi-plus"></i></summary>
+                    <p>Yes. Marriage can bring new dynamics and commitments that are valuable to explore, regardless of your current living situation.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>How long should we be dating before starting counselling?<i class="mdi mdi-plus"></i></summary>
+                    <p>There is no required timeline. Whether you have been together for months or years, support can help you build strong foundations and navigate challenges.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>What if we disagree on major life goals?<i class="mdi mdi-plus"></i></summary>
+                    <p>Sessions can help you explore those differences, understand possible compromises, and decide what they mean for your shared future.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>Is it normal to have doubts while dating?<i class="mdi mdi-plus"></i></summary>
+                    <p>Absolutely. Guided conversations can help you distinguish healthy questions from concerns that need more careful attention.</p>
+                </details>
+                <details class="landing-faq-item">
+                    <summary>How do we know if we are ready for the next step?<i class="mdi mdi-plus"></i></summary>
+                    <p>Guided conversations and assessments help you consider compatibility, communication patterns, and your shared vision for the future.</p>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>

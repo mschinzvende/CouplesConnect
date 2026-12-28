@@ -15,7 +15,7 @@ namespace CouplesConnect.Pages;
 [RequestSizeLimit(16 * 1024)]
 [ValidateAntiForgeryToken]
 [EnableRateLimiting("public-contact")]
-public class IndexModel : PageModel
+public class ContactModel : PageModel
 {
     private static readonly HashSet<string> AllowedSubjects = new(StringComparer.Ordinal)
     {
@@ -28,10 +28,10 @@ public class IndexModel : PageModel
     };
 
     private readonly ApplicationDbContext _context;
-    private readonly ILogger<IndexModel> _logger;
+    private readonly ILogger<ContactModel> _logger;
     private readonly IDataProtector _contactFormProtector;
 
-    public IndexModel(ApplicationDbContext context, ILogger<IndexModel> logger,
+    public ContactModel(ApplicationDbContext context, ILogger<ContactModel> logger,
         IDataProtectionProvider dataProtectionProvider)
     {
         _context = context;
@@ -94,7 +94,7 @@ public class IndexModel : PageModel
         }
 
         TempData["ContactSuccess"] = "Thank you — your message is with our support team.";
-        return Redirect("/#contact");
+        return RedirectToPage("/Contact");
     }
 
     private void NormalizeContactInput()
@@ -139,13 +139,14 @@ public class IndexModel : PageModel
 
     private void IssueContactFormToken()
     {
+        ModelState.Remove("Contact.FormToken");
         Contact.FormToken = _contactFormProtector.Protect(DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString());
     }
 
     private IActionResult SilentSuccess()
     {
         TempData["ContactSuccess"] = "Thanks — your message has been received.";
-        return Redirect("/#contact");
+        return RedirectToPage("/Contact");
     }
 
     private static string NormalizeSingleLine(string value) =>

@@ -8,27 +8,12 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@mdi/font/css/materialdesignicons.min.css" />
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/public-auth.css" asp-append-version="true" />
+    <link rel="icon" type="image/svg+xml" href="~/theme/images/logo-mini.svg" asp-append-version="true" />
 </head>
 <body class="public-auth-body">
-    <header class="landing-nav">
-        <div class="landing-container landing-nav-inner">
-            <a class="landing-brand-logo" href="/" aria-label="Couples Connect home">
-                <img src="~/theme/images/logo.svg" alt="Couples Connect" />
-            </a>
-
-            <nav class="landing-nav-links" aria-label="Main navigation">
-                <a href="/#support">How we help</a>
-                <a href="/#faqs">FAQs</a>
-                <a href="/#contact">Contact</a>
-            </nav>
-
-            <div class="landing-nav-actions">
-                <a href="/signin" class="landing-sign-in">Sign in</a>
-                <a href="/signup" class="btn landing-button landing-button-primary">Get started <i class="mdi mdi-arrow-right"></i></a>
-            </div>
-        </div>
-    </header>
+    <partial name="_PublicHeader" />
 
     <main class="public-auth-main">
         <div class="landing-container public-auth-shell">
@@ -54,10 +39,10 @@
     <footer class="landing-footer public-auth-footer">
         <div class="landing-container landing-footer-inner">
             <div>
-                <a class="landing-brand-logo" href="/"><img src="~/theme/images/logo.svg" alt="Couples Connect" /></a>
+                <a class="landing-brand-logo" href="/"><img src="~/theme/images/logo.svg" asp-append-version="true" alt="Couples Connect" /></a>
                 <p>Relationship support with care, clarity, and room to grow.</p>
             </div>
-            <div class="landing-footer-links"><a href="/#support">How we help</a><a href="/#faqs">FAQs</a><a href="/#contact">Contact us</a><a href="/Privacy">Privacy Policy</a></div>
+            <div class="landing-footer-links"><a href="/#support">How we help</a><a asp-page="/Faq">FAQs</a><a asp-page="/Contact">Contact us</a><a href="/Privacy">Privacy Policy</a></div>
             <p class="landing-copyright">© @DateTime.UtcNow.Year Couples Connect</p>
         </div>
     </footer>

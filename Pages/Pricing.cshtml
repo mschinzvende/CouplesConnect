@@ -1,0 +1,33 @@
+@page
+@model CouplesConnect.Pages.PricingModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Pricing";
+}
+
+<section class="landing-container public-pricing" aria-labelledby="pricing-title">
+    <h1 id="pricing-title">Pricing</h1>
+    @if (Model.Packages.Count == 0)
+    {
+        <p>There are no packages available right now.</p>
+        <a asp-page="/Contact" class="btn landing-button landing-button-primary">Contact us</a>
+    }
+    else
+    {
+        <div class="public-pricing-grid">
+            @foreach (var package in Model.Packages)
+            {
+                <article class="public-pricing-card">
+                    <h2>@package.Name</h2>
+                    <p class="public-price">@Model.CurrencyLabel @package.Price.ToString("N2")</p>
+                    <p>@package.SessionsPerMonth @(package.SessionsPerMonth == 1 ? "session" : "sessions") per month</p>
+                    @if (!string.IsNullOrWhiteSpace(package.Description))
+                    {
+                        <p>@package.Description</p>
+                    }
+                </article>
+            }
+        </div>
+        <a asp-page="/User/Packages/Index" class="btn landing-button landing-button-primary">Choose a package</a>
+    }
+</section>
