@@ -1,5 +1,6 @@
 @page
 @model CouplesConnect.Pages.ContactModel
+@using CouplesConnect.Services
 @{
     Layout = "_PublicLayout";
     ViewData["Title"] = "Contact";
@@ -12,8 +13,8 @@
             <p>Ask about getting started, bookings, privacy, or the support that may be right for your relationship. Share only what you are comfortable sharing.</p>
 
             <div class="landing-contact-options">
-                <a href="mailto:support@couplesconnect.com"><span><i class="mdi mdi-email-outline"></i></span><div><small>General support</small><strong>support@couplesconnect.com</strong></div></a>
-                <a href="mailto:privacy@couplesconnect.com"><span><i class="mdi mdi-shield-account-outline"></i></span><div><small>Privacy questions</small><strong>privacy@couplesconnect.com</strong></div></a>
+                <a href="mailto:@ContactAddresses.Support"><span><i class="mdi mdi-email-outline"></i></span><div><small>General support</small><strong>@ContactAddresses.Support</strong></div></a>
+                <a href="mailto:@ContactAddresses.Privacy"><span><i class="mdi mdi-shield-account-outline"></i></span><div><small>Privacy questions</small><strong>@ContactAddresses.Privacy</strong></div></a>
             </div>
         </div>
 

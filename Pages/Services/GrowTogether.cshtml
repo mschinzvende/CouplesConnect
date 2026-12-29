@@ -1,0 +1,76 @@
+@page "/services/grow-together"
+@{
+    Layout = "_ServiceLayout";
+    ViewData["Title"] = "Grow Together";
+    ViewData["ServiceDescription"] = "Try a practical activity together, from a daily check-in to planning your next date night.";
+    ViewData["ServiceIcon"] = "mdi-hand-heart-outline";
+}
+
+<section aria-labelledby="growth-activities">
+    <h2 id="growth-activities">Pick an activity to try together</h2>
+    <div class="service-grid service-grid-activities">
+        <article class="service-card">
+            <h3>Relationship health check</h3>
+            <p>Name one strength and one thing you would like to improve.</p>
+        </article>
+        <article class="service-card">
+            <h3>Daily conversation starters</h3>
+            <p>Ask, “When did you feel most supported by me this week?”</p>
+        </article>
+        <article class="service-card">
+            <h3>Couples challenges</h3>
+            <p>Take a walk together and leave your phones at home.</p>
+        </article>
+        <article class="service-card">
+            <h3>Shared goals</h3>
+            <p>Choose a goal and agree on one step each of you can take.</p>
+        </article>
+        <article class="service-card">
+            <h3>Date night planner</h3>
+            <p>Pick a date, set a budget and take turns planning the evening.</p>
+        </article>
+        <article class="service-card">
+            <h3>Relationship progress</h3>
+            <p>Look back at what you tried and decide what to keep doing.</p>
+        </article>
+    </div>
+</section>
+
+<section class="service-tool-previews" aria-labelledby="growth-tools">
+    <h2 id="growth-tools">A look inside the tools</h2>
+    <div class="service-grid service-grid-activities">
+        <figure class="service-card service-tool-preview">
+            <div class="service-tool-image">
+                <img src="~/images/grow-together/daily-check-in.png" asp-append-version="true"
+                     width="968" height="535" loading="lazy" decoding="async"
+                     alt="Daily Check-In screen with six mood choices and three energy levels." />
+            </div>
+            <figcaption>
+                <strong>Daily Check-In</strong>
+                <span>Share how you’re feeling and make time to listen to each other.</span>
+            </figcaption>
+        </figure>
+        <figure class="service-card service-tool-preview">
+            <div class="service-tool-image">
+                <img src="~/images/grow-together/love-language-planner.png" asp-append-version="true"
+                     width="968" height="483" loading="lazy" decoding="async"
+                     alt="Love Language Planner screen with five choices, including quality time and acts of service." />
+            </div>
+            <figcaption>
+                <strong>Love Language Planner</strong>
+                <span>Plan small gestures around what helps your partner feel loved.</span>
+            </figcaption>
+        </figure>
+        <figure class="service-card service-tool-preview">
+            <div class="service-tool-image">
+                <img src="~/images/grow-together/date-night-generator.png" asp-append-version="true"
+                     width="968" height="312" loading="lazy" decoding="async"
+                     alt="Date Night Generator screen with low, medium, and high budget options." />
+            </div>
+            <figcaption>
+                <strong>Date Night Generator</strong>
+                <span>Find date ideas that fit your budget, mood, and available time.</span>
+            </figcaption>
+        </figure>
+    </div>
+</section>

@@ -1,0 +1,33 @@
+@page "/services/professional-counselling"
+@{
+    Layout = "_ServiceLayout";
+    ViewData["Title"] = "Professional Counselling";
+    ViewData["ServiceDescription"] = "Choose a session for yourself, for you and your partner, or for your family.";
+    ViewData["ServiceIcon"] = "mdi-laptop-account";
+}
+
+<section aria-labelledby="counselling-options">
+    <h2 id="counselling-options">Counselling options</h2>
+    <div class="service-grid">
+        <article class="service-card">
+            <h3>Individual counselling</h3>
+            <p>Talk through a personal concern or a pattern you want to change.</p>
+        </article>
+        <article class="service-card">
+            <h3>Couples counselling</h3>
+            <p>Work through disagreements and practise listening to each other.</p>
+        </article>
+        <article class="service-card">
+            <h3>Premarital counselling</h3>
+            <p>Discuss your expectations about finances, children and family life.</p>
+        </article>
+        <article class="service-card">
+            <h3>Marriage and family counselling</h3>
+            <p>Find ways to share parenting duties and manage family tensions.</p>
+        </article>
+    </div>
+    <p class="service-note">
+        <i class="mdi mdi-information-outline" aria-hidden="true"></i>
+        <span>Compare counsellors by specialisation, qualifications and language. Check availability and fees before booking.</span>
+    </p>
+</section>

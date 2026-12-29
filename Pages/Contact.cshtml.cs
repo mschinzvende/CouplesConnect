@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using CouplesConnect.Data;
 using CouplesConnect.Data.Models;
+using CouplesConnect.Services;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -88,7 +89,7 @@ public class ContactModel : PageModel
         catch (DbUpdateException exception)
         {
             _logger.LogError(exception, "Unable to save a public contact enquiry.");
-            ModelState.AddModelError(string.Empty, "We could not send your message just now. Please try again or email support@couplesconnect.com.");
+            ModelState.AddModelError(string.Empty, $"We could not send your message just now. Please try again or email {ContactAddresses.Support}.");
             IssueContactFormToken();
             return Page();
         }

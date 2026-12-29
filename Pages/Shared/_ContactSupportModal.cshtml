@@ -1,0 +1,28 @@
+@using CouplesConnect.Services
+
+<div class="modal fade" id="dashboard-support-modal" tabindex="-1" aria-labelledby="dashboard-support-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <form method="post" asp-page="/Dashboard/ContactSupport" class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="dashboard-support-title">Contact support</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Send us a message or email <a href="mailto:@ContactAddresses.Support">@ContactAddresses.Support</a>. We'll reply to your account email.</p>
+                <div class="mb-3">
+                    <label for="dashboard-support-subject" class="form-label">Subject</label>
+                    <input id="dashboard-support-subject" type="text" name="Subject" class="form-control" required maxlength="120" />
+                </div>
+                <div class="mb-3">
+                    <label for="dashboard-support-message" class="form-label">Message</label>
+                    <textarea id="dashboard-support-message" name="Message" class="form-control" rows="5" required maxlength="4000"></textarea>
+                </div>
+                <div data-support-status role="status" aria-live="polite"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="submit" class="btn btn-primary">Send message</button>
+            </div>
+        </form>
+    </div>
+</div>

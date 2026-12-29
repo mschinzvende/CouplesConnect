@@ -113,6 +113,9 @@ namespace CouplesConnect.Services
             var message = new MimeMessage();
             message.From.Add(new MailboxAddress(cfg.CompanyEmail ?? cfg.CompanyEmail, cfg.CompanyEmail));
             message.To.Add(MailboxAddress.Parse(to));
+            if (!string.IsNullOrWhiteSpace(email.ReplyTo))
+                message.ReplyTo.Add(MailboxAddress.Parse(email.ReplyTo));
+
             message.Subject = email.Subject;
 
             message.Body = new TextPart("html")

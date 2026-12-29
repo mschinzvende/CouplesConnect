@@ -1,0 +1,35 @@
+@page "/services/community"
+@{
+    Layout = "_ServiceLayout";
+    ViewData["Title"] = "Community";
+    ViewData["ServiceDescription"] = "Ask a relationship question under your name or anonymously, and hear how other members have handled similar experiences.";
+    ViewData["ServiceIcon"] = "mdi-account-group-outline";
+}
+
+<div class="service-split">
+    <section aria-labelledby="community-example">
+        <h2 id="community-example">Example discussion in Parenting</h2>
+        <article class="service-card service-thread">
+            <header>
+                <p class="service-thread-meta">Posted anonymously</p>
+                <h3>How do we make time for each other after having a baby?</h3>
+                <p>By the time our baby falls asleep, we’re both exhausted. What worked for you?</p>
+            </header>
+            <h4>2 answers</h4>
+            <ul class="service-replies">
+                <li>
+                    <div class="service-reply-heading"><strong>Lindiwe</strong><span>18 upvotes</span></div>
+                    <p>We moved our date to breakfast. On Saturdays we put our phones away and have tea together while the baby plays beside us.</p>
+                </li>
+                <li>
+                    <div class="service-reply-heading"><strong>Tendai</strong><span>11 upvotes</span></div>
+                    <p>We take a short walk with the pram after work. For the first ten minutes, we talk about our day and leave the chores for later.</p>
+                </li>
+            </ul>
+        </article>
+    </section>
+    <aside class="service-card service-session">
+        <h2>Before you post</h2>
+        <p>Leave out names and details that could identify someone else.</p>
+    </aside>
+</div>

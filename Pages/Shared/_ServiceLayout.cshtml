@@ -1,0 +1,32 @@
+@{
+    Layout = "_PublicLayout";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/services.css" asp-append-version="true" />
+}
+
+<div class="service-detail">
+    <header class="service-hero">
+        <div class="landing-container">
+            <a asp-page="/Index" asp-fragment="support" class="service-back">
+                <i class="mdi mdi-arrow-left" aria-hidden="true"></i> All services
+            </a>
+            <div class="service-hero-inner">
+                <div>
+                    <h1>@ViewData["Title"]</h1>
+                    <p>@ViewData["ServiceDescription"]</p>
+                    <a asp-page="/Account/SignUp" class="btn landing-button landing-button-primary">
+                        Sign up <i class="mdi mdi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <div class="service-hero-mark" aria-hidden="true">
+                    <i class="mdi @ViewData["ServiceIcon"]"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="landing-container service-body">
+        @RenderBody()
+    </div>
+</div>

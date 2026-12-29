@@ -1,0 +1,54 @@
+@page "/services/stage-specific-guidance"
+@{
+    Layout = "_ServiceLayout";
+    ViewData["Title"] = "Stage-Specific Guidance";
+    ViewData["ServiceDescription"] = "Explore 46 modules across four relationship stages, from dating intentionally to building a shared life.";
+    ViewData["ServiceIcon"] = "mdi-heart-multiple-outline";
+
+    var stages = new (string Title, string[] Topics)[]
+    {
+        ("Singles", new[]
+        {
+            "Identifying the right partner", "Personal development", "Red and green flags",
+            "Intentional dating", "Friendship and compatibility", "Healthy boundaries",
+            "Faith and purpose", "Being discerning", "Accountability", "Relationship readiness"
+        }),
+        ("Dating couples", new[]
+        {
+            "Compatibility", "Communication", "Healthy boundaries", "Red and green flags",
+            "Conflict resolution", "Intimacy", "Life decisions", "Financial compatibility",
+            "Family and friends", "Future planning", "Mutual growth", "Keeping romance exciting"
+        }),
+        ("Preparing for marriage", new[]
+        {
+            "Communication", "Financial planning", "Family dynamics", "Future planning",
+            "Emotional intelligence", "Sexual expectations", "Faith and spirituality", "Time management",
+            "Technology boundaries", "Parenting philosophy", "Roles and responsibilities", "Crisis preparedness"
+        }),
+        ("Married couples", new[]
+        {
+            "Communication and connection", "Financial partnership", "Extended family", "Shared vision",
+            "Conflict resolution", "Sexual fulfilment", "Shared values", "Work-life balance",
+            "Digital privacy", "Parenting", "Household responsibilities", "Navigating crises"
+        })
+    };
+}
+
+<section aria-labelledby="stage-topics">
+    <h2 id="stage-topics">Find guidance for your stage</h2>
+    <div class="service-grid service-grid-stages">
+        @foreach (var stage in stages)
+        {
+            <article class="service-card service-stage">
+                <h3>@stage.Title</h3>
+                <p class="service-stage-count">@stage.Topics.Length modules</p>
+                <ul class="service-topics">
+                    @foreach (var topic in stage.Topics)
+                    {
+                        <li>@topic</li>
+                    }
+                </ul>
+            </article>
+        }
+    </div>
+</section>

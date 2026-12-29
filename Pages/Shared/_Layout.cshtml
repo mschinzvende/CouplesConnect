@@ -345,8 +345,16 @@
                         </li>
                     }
 
-
-                    
+                    @if (currentUser is not null)
+                    {
+                        <li class="nav-item">
+                            <button type="button" class="nav-link sidebar-support-button" data-bs-toggle="modal"
+                                    data-bs-target="#dashboard-support-modal" aria-controls="dashboard-support-modal" aria-haspopup="dialog">
+                                <span class="menu-title">Contact support</span>
+                                <i class="mdi mdi-email-outline menu-icon" aria-hidden="true"></i>
+                            </button>
+                        </li>
+                    }
                 </ul>
             </nav>
             <!-- partial -->
@@ -369,6 +377,12 @@
         <!-- page-body-wrapper ends -->
     </div>
     <!-- container-scroller -->
+
+    @if (currentUser is not null)
+    {
+        <partial name="_ContactSupportModal" />
+        <script src="~/js/contact-support.js" asp-append-version="true" defer></script>
+    }
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

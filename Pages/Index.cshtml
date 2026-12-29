@@ -13,7 +13,7 @@
     <meta name="description" content="Couples Connect offers a thoughtful space for counselling, guided conversations, and relationship support." />
     <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@mdi/font/css/materialdesignicons.min.css" />
+    <link rel="stylesheet" href="~/theme/vendors/mdi/css/materialdesignicons.min.css" />
     <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
     <link rel="icon" type="image/svg+xml" href="~/theme/images/logo-mini.svg" asp-append-version="true" />
@@ -43,22 +43,26 @@
             <section class="landing-container home-services" id="support" aria-labelledby="home-services-title">
                 <h2 id="home-services-title">How can we help you?</h2>
                 <div class="home-service-grid">
-                    <article class="home-service-card">
+                    <a asp-page="/Services/StageSpecificGuidance" class="home-service-card">
                         <i class="mdi mdi-heart-multiple-outline" aria-hidden="true"></i>
-                        <h3>Stage-Specific Guidance</h3>
-                    </article>
-                    <article class="home-service-card">
+                        <span>Stage-Specific Guidance</span>
+                    </a>
+                    <a asp-page="/Services/AnonymousSupport" class="home-service-card">
                         <i class="mdi mdi-forum-outline" aria-hidden="true"></i>
-                        <h3>Anonymous Support</h3>
-                    </article>
-                    <article class="home-service-card">
+                        <span>Anonymous Support</span>
+                    </a>
+                    <a asp-page="/Services/ProfessionalCounselling" class="home-service-card">
                         <i class="mdi mdi-laptop-account" aria-hidden="true"></i>
-                        <h3>Professional Counselling</h3>
-                    </article>
-                    <article class="home-service-card">
+                        <span>Professional Counselling</span>
+                    </a>
+                    <a asp-page="/Services/GrowTogether" class="home-service-card">
                         <i class="mdi mdi-hand-heart-outline" aria-hidden="true"></i>
-                        <h3>Grow Together</h3>
-                    </article>
+                        <span>Grow Together</span>
+                    </a>
+                    <a asp-page="/Services/Community" class="home-service-card">
+                        <i class="mdi mdi-account-group-outline" aria-hidden="true"></i>
+                        <span>Community</span>
+                    </a>
                 </div>
             </section>
 
