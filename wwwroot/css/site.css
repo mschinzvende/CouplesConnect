@@ -408,6 +408,35 @@ input,
 .user-dropdown .nav-link { min-height: 58px; padding: 0 10px; }
 .user-dropdown .dropdown-menu { z-index: 1060; }
 
+/* ===== BILLING ===== */
+.billing-page { max-width: 1180px; margin-inline: auto; }
+.billing-header, .billing-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.billing-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.billing-filters > div:first-child { flex: 1 1 240px; }
+.billing-table th, .billing-table td { white-space: normal; }
+.billing-table td:first-child, .billing-reference, .billing-details dd { overflow-wrap: anywhere; }
+.billing-invoice { max-width: 880px; }
+.billing-issuer { color: var(--cc-primary-dark); font-weight: 700; }
+.billing-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+.billing-totals { max-width: 325px; margin: 0 0 24px auto; padding: 14px 16px; border-radius: 8px; background: #f1efff; }
+.billing-totals div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.billing-totals dd { margin-bottom: 0; font-weight: 700; }
+.billing-totals div + div { margin-top: 8px; }
+@media (max-width: 575px) {
+    .billing-details { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    body:has(.billing-invoice) .navbar,
+    body:has(.billing-invoice) .sidebar,
+    body:has(.billing-invoice) .footer,
+    .billing-invoice .billing-actions { display: none !important; }
+    body:has(.billing-invoice) .page-body-wrapper,
+    body:has(.billing-invoice) .main-panel,
+    body:has(.billing-invoice) .content-wrapper { width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    .billing-invoice-document { box-shadow: none !important; }
+    .billing-invoice-document .badge { color: #000 !important; background: transparent !important; border: 1px solid #888; }
+}
+
 /* ===== PROFILE PAGE ===== */
 .profile-page { max-width: 1200px; margin: 0 auto; }
 .profile-card { height: 100%; overflow: hidden; }

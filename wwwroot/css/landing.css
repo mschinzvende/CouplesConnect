@@ -166,6 +166,8 @@ body { margin: 0; color: var(--landing-ink); background: var(--landing-paper); f
 .landing-footer-links a { color: #d6d9e5; font-size: 13px; font-weight: 600; text-decoration: none; }
 .landing-footer-links a:hover { color: #fff; }
 .landing-copyright { margin: 0; color: #8f97ad; font-size: 12px; white-space: nowrap; }
+.landing-copyright a { color: #d6d9e5; }
+.landing-copyright a:hover { color: #fff; }
 
 .landing-policy-body { background: #f7f7fb; }
 .landing-policy-main { padding: 72px 0 100px; }

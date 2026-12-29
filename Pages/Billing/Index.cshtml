@@ -1,0 +1,100 @@
+@page
+@model CouplesConnect.Pages.Billing.IndexModel
+@{
+    ViewData["Title"] = "Payments and invoices";
+}
+
+<div class="billing-page">
+    <div class="page-header billing-header">
+        <div>
+            <h1 class="h3 mb-2">Payments and invoices</h1>
+            <p class="text-muted mb-0">@(Model.IsAdmin ? "Find package payments, invoice records, and transactions that need follow-up." : "View your package invoices and check the status of your payments.")</p>
+        </div>
+        @if (!Model.IsAdmin)
+        {
+            <a asp-page="/User/Packages/Index" class="btn btn-outline-primary">My package</a>
+        }
+    </div>
+
+    <section class="card" aria-labelledby="payment-history">
+        <div class="card-body">
+            <h2 id="payment-history" class="h5 mb-3">Payment history</h2>
+            <form method="get" class="billing-filters mb-4">
+                <div>
+                    <label asp-for="Search" class="form-label">Search</label>
+                    <input asp-for="Search" type="search" class="form-control" maxlength="256"
+                           placeholder="@(Model.IsAdmin ? "Invoice, reference, package or customer" : "Invoice, reference or package")" />
+                </div>
+                <div>
+                    <label asp-for="Status" class="form-label">Payment status</label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="">All statuses</option>
+                        @foreach (var status in CouplesConnect.Pages.Billing.IndexModel.Statuses)
+                        {
+                            <option value="@status.Key">@status.Value</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Filter</button>
+                @if (Model.Search is not null || Model.Status is not null)
+                {
+                    <a asp-page="./Index" class="btn btn-outline-secondary">Clear</a>
+                }
+            </form>
+
+            @if (Model.Payments.Count == 0)
+            {
+                <p class="text-muted mb-0">No package payments match this view.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle billing-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Invoice</th>
+                                @if (Model.IsAdmin)
+                                {
+                                    <th scope="col">Customer</th>
+                                }
+                                <th scope="col">Package</th>
+                                <th scope="col">Issued (UTC)</th>
+                                <th scope="col">Amount</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var payment in Model.Payments)
+                            {
+                                <tr>
+                                    <td><a asp-page="./Invoice" asp-route-id="@payment.Id">@payment.InvoiceNumber</a></td>
+                                    @if (Model.IsAdmin)
+                                    {
+                                        <td>@payment.Customer<br /><small class="text-muted">@payment.Email</small></td>
+                                    }
+                                    <td>@payment.Package</td>
+                                    <td>@payment.IssuedAt.ToString("dd MMM yyyy")</td>
+                                    <td>@payment.Total</td>
+                                    <td><span class="badge @payment.StatusClass">@CouplesConnect.Pages.Billing.IndexModel.Statuses.GetValueOrDefault(payment.Status, payment.Status)</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="billing-pagination mt-3" aria-label="Payment history pages">
+                    <span class="text-muted">@Model.RecordCount records · Page @Model.PageNumber of @Model.TotalPages</span>
+                    @if (Model.PageNumber > 1)
+                    {
+                        <a asp-page="./Index" asp-route-search="@Model.Search" asp-route-status="@Model.Status"
+                           asp-route-pageNumber="@(Model.PageNumber - 1)" class="btn btn-sm btn-outline-primary">Previous</a>
+                    }
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <a asp-page="./Index" asp-route-search="@Model.Search" asp-route-status="@Model.Status"
+                           asp-route-pageNumber="@(Model.PageNumber + 1)" class="btn btn-sm btn-outline-primary">Next</a>
+                    }
+                </nav>
+            }
+        </div>
+    </section>
+</div>

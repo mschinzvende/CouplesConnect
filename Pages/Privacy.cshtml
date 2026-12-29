@@ -48,7 +48,19 @@
             </div>
         </main>
 
-        <footer class="landing-footer"><div class="landing-container landing-footer-inner"><div><a class="landing-brand-logo" href="/"><img src="~/theme/images/logo.svg" asp-append-version="true" alt="Couples Connect" /></a><p>Relationship support with care, clarity, and room to grow.</p></div><div class="landing-footer-links"><a href="/#support">How we help</a><a asp-page="/Faq">FAQs</a><a asp-page="/Contact">Contact us</a></div><p class="landing-copyright">© @DateTime.UtcNow.Year Couples Connect</p></div></footer>
+        <footer class="landing-footer">
+            <div class="landing-container landing-footer-inner">
+                <div>
+                    <a class="landing-brand-logo" href="/"><img src="~/theme/images/logo.svg" asp-append-version="true" alt="Couples Connect, powered by Muntu Connect" /></a>
+                    <p>Relationship support with care, clarity, and room to grow.</p>
+                </div>
+                <div class="landing-footer-links"><a href="/#support">How we help</a><a asp-page="/Faq">FAQs</a><a asp-page="/Contact">Contact us</a></div>
+                <div class="landing-copyright">
+                    <p class="mb-1">© @DateTime.UtcNow.Year Couples Connect</p>
+                    <partial name="_DeveloperCredit" />
+                </div>
+            </div>
+        </footer>
     </div>
 </body>
 </html>

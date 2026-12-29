@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 56">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 56">
     <g transform="translate(1 9) scale(1.1)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke="#bcb7ff">
         <path d="M27 9.5 23.5 6a10.3 10.3 0 0 0-14.6 14.5L19 30.6l5.9-5.9" />
         <path d="M32.1 30.6 22 20.5a7.1 7.1 0 0 1 10.1-10l.5.5.5-.5a7.1 7.1 0 0 1 10.1 10L32.6 31z" />
     </g>
-    <text x="58" y="35" fill="#fff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700">Couples Connect</text>
+    <g font-family="Inter, Segoe UI, Arial, sans-serif">
+        <text x="58" y="27" fill="#fff" font-size="17" font-weight="700">Couples Connect</text>
+        <text x="58" y="42" fill="#d7d3ff" font-size="12" font-weight="600">Powered by Muntu Connect</text>
+    </g>
 </svg>

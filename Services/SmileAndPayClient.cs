@@ -130,9 +130,10 @@ public class SmileAndPayClient : ISmileAndPayClient
             var amount = FindDecimal(root, "amount");
             var currencyCode = FindString(root, "currencyCode");
             var messageText = FindString(root, "responseMessage") ?? FindString(root, "message");
+            var transactionReference = FindString(root, "transactionReference");
 
             var state = MapState(status, responseCode);
-            return new(state, returnedOrderReference, amount, currencyCode, messageText);
+            return new(state, returnedOrderReference, amount, currencyCode, messageText, transactionReference);
         }
         catch (JsonException exception)
         {
@@ -302,7 +303,8 @@ public record SmileAndPayStatusResult(
     string? OrderReference,
     decimal? Amount,
     string? CurrencyCode,
-    string? Message);
+    string? Message,
+    string? TransactionReference = null);
 
 public enum SmileAndPayPaymentState
 {

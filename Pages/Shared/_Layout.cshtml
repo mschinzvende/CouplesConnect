@@ -81,8 +81,8 @@
         <!-- partial:partials/_navbar.html -->
         <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
             <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                <a class="navbar-brand brand-logo" href="/DashboardRedirect" aria-label="Couples Connect dashboard">
-                    <img class="cc-brand-logo" src="~/theme/images/logo.svg" asp-append-version="true" alt="Couples Connect" />
+                <a class="navbar-brand brand-logo" href="/DashboardRedirect" aria-label="Couples Connect dashboard, powered by Muntu Connect">
+                    <img class="cc-brand-logo" src="~/theme/images/logo.svg" asp-append-version="true" alt="" />
                 </a>
                 <a class="navbar-brand brand-logo-mini" href="/User/Dashboard"><img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="Couples Connect" /></a>
                 <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -326,6 +326,16 @@
                     }
 
                     <!-- SHARED -->
+                    @if (User.IsInRole("User") || User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-page="/Billing/Index">
+                                <span class="menu-title">Payments &amp; invoices</span>
+                                <i class="mdi mdi-receipt menu-icon" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    }
+
                     <li class="nav-item nav-category">Growth</li>
 
                     <li class="nav-item">
@@ -367,7 +377,7 @@
                 <footer class="footer">
                     <div class="d-sm-flex justify-content-center justify-content-sm-between">
                         <span class="text-muted text-center text-sm-left d-block d-sm-inline-block"> © @DateTime.Now.Year Couples Connect <a href="#"> Terms of use</a><a href="#">Privacy Policy</a></span>
-                        <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">Hand-crafted & made with <i class="icon-heart text-danger"></i></span>
+                        <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"><partial name="_DeveloperCredit" /></span>
                     </div>
                 </footer>
                 <!-- partial -->

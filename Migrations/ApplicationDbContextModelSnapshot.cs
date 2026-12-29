@@ -375,6 +375,20 @@ namespace CouplesConnect.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("InvoiceCustomerEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("InvoiceCustomerName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InvoicePackageName")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("InvoicedSessions")
+                        .HasColumnType("int");
+
                     b.Property<string>("OrderReference")
                         .IsRequired()
                         .HasMaxLength(100)

@@ -5,6 +5,7 @@
 
 <div class="page-header">
     <h3 class="page-title">Choose a Plan</h3>
+    <a asp-page="/Billing/Index" class="btn btn-outline-primary">Payments and invoices</a>
 </div>
 
 @if (TempData["Success"] != null)
@@ -27,9 +28,8 @@
     <div class="alert alert-info mb-4">
         <strong>Payment in progress:</strong>
         Complete payment for @Model.PendingPayment!.Package.Name before selecting another package.
-        <a asp-page="/User/Packages/PaymentReturn"
-           asp-route-orderReference="@Model.PendingPayment.OrderReference"
-           class="alert-link ms-2">Check payment status</a>
+        <a asp-page="/Billing/Invoice" asp-route-id="@Model.PendingPayment.SubscriptionPaymentId"
+           class="alert-link ms-2">View invoice</a>
     </div>
 }
 

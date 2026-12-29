@@ -14,9 +14,12 @@
 
 <header class="home-header" id="top">
     <div class="landing-container home-header-inner">
-        <a class="home-brand" asp-page="/Index" aria-label="Couples Connect home">
+        <a class="home-brand" asp-page="/Index" aria-label="Couples Connect home, powered by Muntu Connect">
             <img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="" />
-            <span>Couples Connect</span>
+            <span class="home-brand-text">
+                <span>Couples Connect</span>
+                <span class="home-brand-credit">Powered by Muntu Connect</span>
+            </span>
         </a>
         <nav class="home-nav" aria-label="Main navigation">
             @foreach (var link in links)

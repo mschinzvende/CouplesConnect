@@ -29,22 +29,24 @@ public class PaymentReturnModel : PageModel
         var user = await _userManager.GetUserAsync(User);
         if (user is null) return Challenge();
 
-        if (string.IsNullOrWhiteSpace(orderReference) ||
-            !await _context.SubscriptionPayments.AnyAsync(x =>
-                x.OrderReference == orderReference && x.UserId == user.Id, cancellationToken))
+        var invoice = await _context.SubscriptionPayments.AsNoTracking()
+            .Where(x => x.OrderReference == orderReference && x.UserId == user.Id)
+            .Select(x => new { x.SubscriptionPaymentId, x.OrderReference })
+            .SingleOrDefaultAsync(cancellationToken);
+        if (invoice is null)
         {
             TempData["Error"] = "The payment reference is invalid.";
             return RedirectToPage("/User/Packages/Index");
         }
 
-        var result = await _payments.ReconcileAsync(orderReference, cancellationToken);
-        if (result.Outcome == PaymentReconciliationOutcome.Paid)
-            TempData["Success"] = result.Message;
-        else if (result.Outcome == PaymentReconciliationOutcome.Pending)
-            TempData["Info"] = result.Message;
-        else
-            TempData["Error"] = result.Message;
-
-        return RedirectToPage("/User/Packages/Index");
+        var result = await _payments.ReconcileAsync(invoice.OrderReference, cancellationToken);
+        TempData["BillingMessage"] = result.Message;
+        TempData["BillingTone"] = result.Outcome switch
+        {
+            PaymentReconciliationOutcome.Paid => "success",
+            PaymentReconciliationOutcome.Failed or PaymentReconciliationOutcome.Cancelled => "danger",
+            _ => "info"
+        };
+        return RedirectToPage("/Billing/Invoice", new { id = invoice.SubscriptionPaymentId });
     }
 }

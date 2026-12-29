@@ -18,6 +18,16 @@ public class SubscriptionPayment
     public int? SubscriptionId { get; set; }
     public UserSubscription? Subscription { get; set; }
 
+    [MaxLength(100)]
+    public string? InvoicePackageName { get; set; }
+
+    public int? InvoicedSessions { get; set; }
+
+    public string? InvoiceCustomerName { get; set; }
+
+    [MaxLength(256)]
+    public string? InvoiceCustomerEmail { get; set; }
+
     [Column(TypeName = "decimal(18, 2)")]
     public decimal Amount { get; set; }
 

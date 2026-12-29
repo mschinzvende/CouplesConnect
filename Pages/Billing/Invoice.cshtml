@@ -1,0 +1,93 @@
+@page "{id:guid}"
+@using CouplesConnect.Data.Models
+@using CouplesConnect.Services
+@model CouplesConnect.Pages.Billing.InvoiceModel
+@{
+    var invoice = Model.Invoice;
+    ViewData["Title"] = "Package invoice";
+}
+
+<div class="billing-page billing-invoice">
+    <div class="billing-header billing-actions mb-3">
+        <a asp-page="./Index"><i class="mdi mdi-arrow-left" aria-hidden="true"></i> Payment history</a>
+        <div class="d-flex flex-wrap gap-2">
+            @if (!Model.IsAdmin)
+            {
+                <a asp-page="/User/Packages/Index" class="btn btn-outline-primary">My package</a>
+            }
+            <button type="button" class="btn btn-outline-primary" onclick="window.print()">Print invoice</button>
+            @if (invoice.Status != SubscriptionPaymentStatuses.Paid)
+            {
+                <form method="post" asp-page-handler="CheckStatus" asp-route-id="@invoice.Id">
+                    <button type="submit" class="btn btn-primary">Check gateway status</button>
+                </form>
+            }
+        </div>
+    </div>
+
+    @if (TempData["BillingMessage"] is string message)
+    {
+        var tone = TempData["BillingTone"] as string ?? "info";
+        <div class="alert alert-@tone billing-actions" role="status">@message</div>
+    }
+
+    <article class="card billing-invoice-document">
+        <div class="card-body">
+            <div class="billing-header mb-4">
+                <div>
+                    <p class="billing-issuer mb-1">Couples Connect</p>
+                    <h1 class="h3 mb-1">Package invoice</h1>
+                    <p class="text-muted mb-0 billing-reference">@invoice.InvoiceNumber</p>
+                </div>
+                <span class="badge @invoice.StatusClass">@invoice.InvoiceStatus</span>
+            </div>
+
+            <dl class="billing-details">
+                <div><dt>Billed to</dt><dd>@invoice.Customer<br />@invoice.Email</dd></div>
+                <div><dt>Issued (UTC)</dt><dd>@invoice.IssuedAt.ToString("dd MMM yyyy, HH:mm")</dd></div>
+                <div><dt>Gateway order reference</dt><dd>@invoice.OrderReference</dd></div>
+                <div><dt>Gateway transaction reference</dt><dd>@(invoice.GatewayReference ?? "Not yet available")</dd></div>
+                @if (invoice.PaidAt is { } paidAt)
+                {
+                    <div><dt>Payment confirmed (UTC)</dt><dd>@paidAt.ToString("dd MMM yyyy, HH:mm")</dd></div>
+                }
+                @if (Model.IsAdmin)
+                {
+                    <div><dt>Last updated (UTC)</dt><dd>@invoice.UpdatedAt.ToString("dd MMM yyyy, HH:mm")</dd></div>
+                }
+            </dl>
+
+            <div class="table-responsive">
+                <table class="table billing-table">
+                    <thead><tr><th scope="col">Description</th><th scope="col" class="text-end">Amount</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                @invoice.Package subscription
+                                @if (invoice.Sessions is { } sessions)
+                                {
+                                    <small class="d-block text-muted">@sessions session credits</small>
+                                }
+                            </td>
+                            <td class="text-end">@invoice.Total</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <dl class="billing-totals">
+                <div><dt>Invoice total</dt><dd>@invoice.Total</dd></div>
+                <div><dt>Payment received</dt><dd>@invoice.AmountReceived</dd></div>
+            </dl>
+
+            @if (invoice.Status == SubscriptionPaymentStatuses.PaidRequiresReview)
+            {
+                <div class="alert alert-warning">Payment was received. The subscription still needs review.</div>
+            }
+            @if (Model.IsAdmin && !string.IsNullOrWhiteSpace(invoice.StatusMessage))
+            {
+                <p class="billing-actions"><strong>Last payment update</strong><br />@invoice.StatusMessage</p>
+            }
+            <p class="mb-0 text-muted">For payment help, contact <a href="mailto:@ContactAddresses.Support">@ContactAddresses.Support</a> and include your invoice number.</p>
+        </div>
+    </article>
+</div>

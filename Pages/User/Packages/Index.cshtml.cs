@@ -116,6 +116,10 @@ public class IndexModel : PageModel
             SubscriptionPaymentId = paymentId,
             UserId = user.Id,
             PackageId = package.PackageId,
+            InvoicePackageName = package.Name,
+            InvoicedSessions = package.SessionsPerMonth,
+            InvoiceCustomerName = user.FullName,
+            InvoiceCustomerEmail = user.Email,
             Amount = package.Price,
             CurrencyCode = currencyCode,
             OrderReference = orderReference
@@ -144,31 +148,40 @@ public class IndexModel : PageModel
                 orderReference, package.Price, returnUrl, resultUrl, package.Name, package.Description,
                 currencyCode, firstName, lastName, user.Email, user.Phone));
 
-            payment.GatewayTransactionReference = result.TransactionReference;
-            payment.StatusMessage = result.Message;
-            payment.UpdatedAt = DateTime.UtcNow;
+            var canContinue = result.IsSuccessful && IsUsablePaymentUrl(result.PaymentUrl, checkoutHost);
+            var reference = result.TransactionReference is { Length: <= 200 } ? result.TransactionReference : null;
+            var statusMessage = result.Message.Length > 500 ? result.Message[..500] : result.Message;
+            var updated = await _context.SubscriptionPayments
+                .Where(x => x.SubscriptionPaymentId == paymentId && x.Status == SubscriptionPaymentStatuses.Pending)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(x => x.GatewayTransactionReference, x => x.GatewayTransactionReference ?? reference)
+                    .SetProperty(x => x.StatusMessage, statusMessage)
+                    .SetProperty(x => x.UpdatedAt, DateTime.UtcNow)
+                    .SetProperty(x => x.PaymentUrl, canContinue ? result.PaymentUrl : null)
+                    .SetProperty(x => x.Status, canContinue ? SubscriptionPaymentStatuses.Pending : SubscriptionPaymentStatuses.Failed));
 
-            if (!result.IsSuccessful || !IsUsablePaymentUrl(result.PaymentUrl, checkoutHost))
-            {
-                payment.Status = SubscriptionPaymentStatuses.Failed;
-                await _context.SaveChangesAsync();
-                TempData["Error"] = result.Message;
-                return RedirectToPage();
-            }
+            if (canContinue && updated > 0)
+                return Redirect(result.PaymentUrl!);
 
-            payment.PaymentUrl = result.PaymentUrl;
-            await _context.SaveChangesAsync();
-            return Redirect(result.PaymentUrl!);
+            if (!canContinue && updated > 0)
+                TempData["BillingMessage"] = "Checkout could not be opened. Use the invoice to check the payment status.";
+
+            return RedirectToPage("/Billing/Invoice", new { id = paymentId });
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
             _logger.LogError(exception, "Unable to initiate Smile & Pay order {OrderReference}", orderReference);
-            payment.Status = SubscriptionPaymentStatuses.Failed;
-            payment.StatusMessage = "Unable to connect to the payment gateway.";
-            payment.UpdatedAt = DateTime.UtcNow;
-            await _context.SaveChangesAsync();
-            TempData["Error"] = "Unable to start payment. Please try again.";
-            return RedirectToPage();
+            var updated = await _context.SubscriptionPayments
+                .Where(x => x.SubscriptionPaymentId == paymentId && x.Status == SubscriptionPaymentStatuses.Pending)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(x => x.Status, SubscriptionPaymentStatuses.Failed)
+                    .SetProperty(x => x.StatusMessage, "Unable to connect to the payment gateway.")
+                    .SetProperty(x => x.UpdatedAt, DateTime.UtcNow));
+
+            if (updated > 0)
+                TempData["BillingMessage"] = "Checkout could not be opened. Use the invoice to check the payment status.";
+
+            return RedirectToPage("/Billing/Invoice", new { id = paymentId });
         }
     }
 

@@ -37,13 +37,13 @@ public class SubscriptionPaymentService
 
         if (payment.Status == SubscriptionPaymentStatuses.Paid)
         {
-            return new(PaymentReconciliationOutcome.Paid, "Your subscription is already active.");
+            return new(PaymentReconciliationOutcome.Paid, "Payment was already confirmed.");
         }
 
         SmileAndPayStatusResult gatewayStatus;
         try
         {
-            gatewayStatus = await _gateway.CheckStatusAsync(orderReference, cancellationToken);
+            gatewayStatus = await _gateway.CheckStatusAsync(payment.OrderReference, cancellationToken);
         }
         catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException or InvalidOperationException)
         {
@@ -53,7 +53,7 @@ public class SubscriptionPaymentService
         }
 
         if (gatewayStatus.OrderReference is not null &&
-            !gatewayStatus.OrderReference.Equals(orderReference, StringComparison.Ordinal))
+            !gatewayStatus.OrderReference.Equals(payment.OrderReference, StringComparison.Ordinal))
         {
             _logger.LogWarning(
                 "Smile & Pay returned mismatched order reference {ReturnedReference} for {OrderReference}",
@@ -91,24 +91,28 @@ public class SubscriptionPaymentService
             SmileAndPayPaymentState.Paid => await ActivateSubscriptionAsync(
                 payment.SubscriptionPaymentId,
                 gatewayStatus.Message,
+                gatewayStatus.TransactionReference,
                 cancellationToken),
             SmileAndPayPaymentState.Pending => await UpdateStatusAsync(
                 payment.SubscriptionPaymentId,
                 SubscriptionPaymentStatuses.Pending,
                 PaymentReconciliationOutcome.Pending,
                 gatewayStatus.Message ?? "Payment is still pending.",
+                gatewayStatus.TransactionReference,
                 cancellationToken),
             SmileAndPayPaymentState.Cancelled => await UpdateStatusAsync(
                 payment.SubscriptionPaymentId,
                 SubscriptionPaymentStatuses.Cancelled,
                 PaymentReconciliationOutcome.Cancelled,
                 gatewayStatus.Message ?? "Payment was cancelled.",
+                gatewayStatus.TransactionReference,
                 cancellationToken),
             SmileAndPayPaymentState.Failed => await UpdateStatusAsync(
                 payment.SubscriptionPaymentId,
                 SubscriptionPaymentStatuses.Failed,
                 PaymentReconciliationOutcome.Failed,
                 gatewayStatus.Message ?? "Payment failed.",
+                gatewayStatus.TransactionReference,
                 cancellationToken),
             _ => new(PaymentReconciliationOutcome.Unavailable,
                 gatewayStatus.Message ?? "The gateway did not return a recognised payment status.")
@@ -118,23 +122,33 @@ public class SubscriptionPaymentService
     private async Task<PaymentReconciliationResult> ActivateSubscriptionAsync(
         Guid paymentId,
         string? gatewayMessage,
+        string? transactionReference,
         CancellationToken cancellationToken)
     {
         await using var transaction = await _context.Database.BeginTransactionAsync(
             IsolationLevel.Serializable,
             cancellationToken);
 
+        var now = DateTime.UtcNow;
+        // Serialize confirmation of this payment before reading its state or issuing credits.
+        var updated = await _context.SubscriptionPayments
+            .Where(x => x.SubscriptionPaymentId == paymentId && x.Status != SubscriptionPaymentStatuses.Paid)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.UpdatedAt, now), cancellationToken);
+
+        if (updated == 0)
+        {
+            await transaction.CommitAsync(cancellationToken);
+            return new(PaymentReconciliationOutcome.Paid, "Payment was already confirmed.");
+        }
+
         var payment = await _context.SubscriptionPayments
             .Include(x => x.Package)
             .FirstAsync(x => x.SubscriptionPaymentId == paymentId, cancellationToken);
 
-        if (payment.Status == SubscriptionPaymentStatuses.Paid)
-        {
-            await transaction.CommitAsync(cancellationToken);
-            return new(PaymentReconciliationOutcome.Paid, "Your subscription is already active.");
-        }
+        payment.PaidAt ??= now;
+        if (transactionReference is { Length: > 0 and <= 200 })
+            payment.GatewayTransactionReference = transactionReference;
 
-        var now = DateTime.UtcNow;
         var unavailableSubscriptions = await _context.UserSubscriptions
             .Where(x => x.UserId == payment.UserId && x.IsActive &&
                         (x.SessionsRemaining <= 0 ||
@@ -155,8 +169,6 @@ public class SubscriptionPaymentService
         {
             payment.Status = SubscriptionPaymentStatuses.PaidRequiresReview;
             payment.StatusMessage = "Payment confirmed while another subscription is active.";
-            payment.PaidAt = now;
-            payment.UpdatedAt = now;
             await _context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
@@ -168,11 +180,12 @@ public class SubscriptionPaymentService
                 "Payment was received, but your existing subscription is still active. Please contact support.");
         }
 
+        var sessions = payment.InvoicedSessions ?? payment.Package.SessionsPerMonth;
         var subscription = new UserSubscription
         {
             UserId = payment.UserId,
             PackageId = payment.PackageId,
-            SessionsRemaining = payment.Package.SessionsPerMonth,
+            SessionsRemaining = sessions,
             IsTrial = false,
             IsActive = true,
             StartDate = now,
@@ -180,20 +193,15 @@ public class SubscriptionPaymentService
             AmountPaid = payment.Amount
         };
 
-        _context.UserSubscriptions.Add(subscription);
-        await _context.SaveChangesAsync(cancellationToken);
-
-        payment.SubscriptionId = subscription.SubscriptionId;
+        payment.Subscription = subscription;
         payment.Status = SubscriptionPaymentStatuses.Paid;
-        payment.StatusMessage = gatewayMessage ?? "Payment confirmed.";
-        payment.PaidAt = now;
-        payment.UpdatedAt = now;
+        payment.StatusMessage = LimitStatusMessage(gatewayMessage ?? "Payment confirmed.");
 
         await _context.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
         return new(PaymentReconciliationOutcome.Paid,
-            $"Payment confirmed. {payment.Package.SessionsPerMonth} session credits were added to your account.");
+            $"Payment confirmed. {sessions} session credits were added to your account.");
     }
 
     private async Task<PaymentReconciliationResult> UpdateStatusAsync(
@@ -201,21 +209,44 @@ public class SubscriptionPaymentService
         string status,
         PaymentReconciliationOutcome outcome,
         string message,
+        string? transactionReference,
         CancellationToken cancellationToken)
     {
-        var payment = await _context.SubscriptionPayments
-            .FirstAsync(x => x.SubscriptionPaymentId == paymentId, cancellationToken);
-
-        if (payment.Status != SubscriptionPaymentStatuses.Paid)
+        var unconfirmed = _context.SubscriptionPayments
+            .Where(x => x.SubscriptionPaymentId == paymentId &&
+                        x.Status != SubscriptionPaymentStatuses.Paid &&
+                        x.Status != SubscriptionPaymentStatuses.PaidRequiresReview);
+        if (status == SubscriptionPaymentStatuses.Pending)
         {
-            payment.Status = status;
-            payment.StatusMessage = message;
-            payment.UpdatedAt = DateTime.UtcNow;
-            await _context.SaveChangesAsync(cancellationToken);
+            // A late pending response must not reopen a closed checkout or compete with a new one.
+            unconfirmed = unconfirmed.Where(x => x.Status == SubscriptionPaymentStatuses.Pending);
         }
 
-        return new(outcome, message);
+        var reference = transactionReference is { Length: > 0 and <= 200 } ? transactionReference : null;
+        var statusMessage = LimitStatusMessage(message);
+        var updated = await unconfirmed.ExecuteUpdateAsync(setters => setters
+            .SetProperty(x => x.Status, status)
+            .SetProperty(x => x.StatusMessage, statusMessage)
+            .SetProperty(x => x.GatewayTransactionReference, x => reference ?? x.GatewayTransactionReference)
+            .SetProperty(x => x.UpdatedAt, DateTime.UtcNow), cancellationToken);
+
+        if (updated == 0)
+        {
+            var currentStatus = await _context.SubscriptionPayments
+                .Where(x => x.SubscriptionPaymentId == paymentId)
+                .Select(x => x.Status)
+                .SingleAsync(cancellationToken);
+            if (currentStatus == SubscriptionPaymentStatuses.Paid)
+                return new(PaymentReconciliationOutcome.Paid, "Payment was already confirmed.");
+            if (currentStatus == SubscriptionPaymentStatuses.PaidRequiresReview)
+                return new(PaymentReconciliationOutcome.RequiresReview, "Payment was received and the subscription needs review.");
+        }
+
+        return new(outcome, statusMessage);
     }
+
+    private static string LimitStatusMessage(string message) =>
+        message.Length > 500 ? message[..500] : message;
 }
 
 public record PaymentReconciliationResult(PaymentReconciliationOutcome Outcome, string Message);
