@@ -1,16 +1,18 @@
 ﻿@page "{sessionId:int}"
 @model CouplesConnect.Pages.Sessions.RoomModel
 
-<link href="~/css/room.css" rel="stylesheet" />
+@section Styles {
+    <link href="~/css/room.css" rel="stylesheet" asp-append-version="true" />
+}
 
 <div class="page-header">
     <h4 class="page-title">Live Session</h4>
 </div>
 
-<div class="row">
+<div class="row gy-4">
 
     <!-- ===================== LEFT SIDE ===================== -->
-    <div class="@(Model.IsCounselor ? "col-md-7" : "col-md-12")">
+    <div class="@(Model.IsCounselor ? "col-xl-7" : "col-12")">
 
         <!-- TOP BAR -->
         <div class="session-topbar">
@@ -140,7 +142,7 @@
     <!-- ===================== RIGHT SIDE ===================== -->
     @if (Model.IsCounselor)
     {
-        <div class="col-md-5">
+        <div class="col-xl-5">
 
             <!-- WAITING PANEL -->
             <div class="card mb-3">
@@ -219,12 +221,13 @@
 </div>
 
 <!-- MODAL -->
-<div class="modal fade" id="upcomingModal">
-    <div class="modal-dialog">
+<div class="modal fade" id="upcomingModal" tabindex="-1" aria-labelledby="upcomingModalTitle">
+    <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5>Upcoming Sessions</h5>
+                <h5 id="upcomingModalTitle" class="modal-title">Upcoming Sessions</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body">

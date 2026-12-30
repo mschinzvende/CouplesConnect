@@ -52,3 +52,10 @@
 .report-message { max-width: 250px; color: #64748b !important; font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 991px) { .report-period-note { width: 100%; margin-left: 0; } .report-trend-chart { height: 340px; } }
 @media (max-width: 767px) { .reports-header, .report-section-heading { align-items: flex-start; } .report-header-actions { width: 100%; } .report-header-actions > * { flex: 1; } .report-header-actions .btn { width: 100%; } .report-filter-form > div, .report-filter-form .btn { width: 100%; } .report-section-heading { flex-direction: column; gap: 4px; } .admin-area .report-table thead th, .admin-area .report-table tbody td { padding: 11px 9px; font-size: 11px; } }
+
+@media (max-width: 359.98px) {
+    .report-header-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -3,8 +3,6 @@
 @inject SignInManager<ApplicationUser> SignInManager
 @inject UserManager<ApplicationUser> UserManager
 
-@RenderSection("Styles", required: false)
-
 @{
     var currentUser = SignInManager.IsSignedIn(User)
         ? await UserManager.GetUserAsync(User)
@@ -72,6 +70,7 @@
     {
         <link rel="stylesheet" href="~/css/resources.css" asp-append-version="true">
     }
+    @RenderSection("Styles", required: false)
     <!-- End layout styles -->
     <link rel="icon" type="image/svg+xml" href="~/theme/images/logo-mini.svg" asp-append-version="true" />
 </head>
@@ -84,8 +83,8 @@
                 <a class="navbar-brand brand-logo" href="/DashboardRedirect" aria-label="Couples Connect dashboard, powered by Muntu Connect">
                     <img class="cc-brand-logo" src="~/theme/images/logo.svg" asp-append-version="true" alt="" />
                 </a>
-                <a class="navbar-brand brand-logo-mini" href="/User/Dashboard"><img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="Couples Connect" /></a>
-                <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
+                <a class="navbar-brand brand-logo-mini" href="/DashboardRedirect"><img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="Couples Connect" /></a>
+                <button class="navbar-toggler d-none d-lg-block align-self-center" type="button" data-toggle="minimize" aria-label="Toggle sidebar width">
                     <span class="icon-menu"></span>
                 </button>
             </div>
@@ -96,16 +95,18 @@
 
                     if (currentUser != null)
                     {
-                        <h5 class="mb-0 font-weight-medium d-none d-lg-flex">
+                        <h5 class="cc-navbar-welcome mb-0 font-weight-medium d-none d-xl-block">
                             Welcome @currentUser.FullName
                         </h5>
                     }
                 }
                 <ul class="navbar-nav navbar-nav-right">
-                    <form class="search-form d-none d-md-block" action="#">
-                        <i class="icon-magnifier"></i>
-                        <input type="search" class="form-control" placeholder="Search Here" title="Search here" aria-label="Search">
-                    </form>
+                    <li class="nav-item d-none d-md-block">
+                        <form class="search-form" action="#">
+                            <i class="icon-magnifier"></i>
+                            <input type="search" class="form-control" placeholder="Search Here" title="Search here" aria-label="Search">
+                        </form>
+                    </li>
                     
                     
                     <li class="nav-item dropdown d-flex user-dropdown">
@@ -113,12 +114,13 @@
                            id="UserDropdown"
                            href="#"
                            data-bs-toggle="dropdown"
+                           aria-label="Account menu"
                            aria-expanded="false">
 
                             <img class="rounded-circle cc-nav-avatar"
                                  src="@profileImageUrl" alt="@currentUser?.FullName profile image">
 
-                            <span class="fw-semibold small text-dark">
+                            <span class="cc-navbar-name fw-semibold small text-dark">
                                @currentUser?.FullName
                             </span>
                         </a>
@@ -159,7 +161,7 @@
                    
 
                 </ul>
-                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
+                <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
                     <span class="icon-menu"></span>
                 </button>
             </div>
@@ -167,10 +169,10 @@
         <!-- partial -->
         <div class="container-fluid page-body-wrapper">
             <!-- partial:partials/_sidebar.html -->
-            <nav class="sidebar sidebar-offcanvas custom-sidebar mt-3" id="sidebar">
+            <nav class="sidebar sidebar-offcanvas custom-sidebar mt-3" id="sidebar" aria-label="Application navigation">
                 <ul class="nav">
                     <li class="nav-item navbar-brand-mini-wrapper">
-                        <a class="nav-link navbar-brand brand-logo-mini" href="/User/Dashboard"><img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="CC" /></a>
+                        <a class="nav-link navbar-brand brand-logo-mini" href="/DashboardRedirect"><img src="~/theme/images/logo-mini.svg" asp-append-version="true" alt="Couples Connect" /></a>
                     </li>
                     
 

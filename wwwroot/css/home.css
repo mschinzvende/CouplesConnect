@@ -331,3 +331,8 @@
         font-size: clamp(12px, 3.5vw, 14px);
     }
 }
+
+@media (max-width: 359.98px) {
+    .home-nav-actions { flex-basis: 100%; justify-content: center; }
+    .home-hero-actions { grid-template-columns: 1fr; }
+}

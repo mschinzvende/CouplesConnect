@@ -766,11 +766,11 @@
 
     .fb-layout {
         display: grid;
-        grid-template-columns: 280px 1fr;
+        grid-template-columns: 280px minmax(0, 1fr);
         gap: 25px;
     }
 
-    @@media(max - width:992px) {
+    @@media(max-width:992px) {
         .fb-layout
 
     {
@@ -1290,16 +1290,16 @@
     RESPONSIVE
     ==================================================*/
 
-    @@media(max - width:1200px) {
+    @@media(max-width:1200px) {
         .fb-layout
 
     {
-        grid-template-columns: 250px 1fr;
+        grid-template-columns: 250px minmax(0, 1fr);
     }
 
     }
 
-    @@media(max - width:992px) {
+    @@media(max-width:992px) {
         .fb-layout
 
     {
@@ -1341,7 +1341,7 @@
 
     }
 
-    @@media(max - width:768px) {
+    @@media(max-width:768px) {
         .fb-hero
 
     {

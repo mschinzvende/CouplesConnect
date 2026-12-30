@@ -22,7 +22,7 @@
 
 <div class="card shadow-sm">
 
-    <div class="card-header bg-white d-flex justify-content-between">
+    <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-2">
 
         <h5 class="mb-0">Service Types</h5>
 
@@ -32,9 +32,9 @@
 
     </div>
 
-    <div class="card-body">
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Service types">
 
-        <table class="table table-hover">
+        <table class="table table-hover mb-0">
 
             <thead>
                 <tr>
@@ -90,52 +90,6 @@
                         </td>
 
                     </tr>
-
-                    <!-- EDIT MODAL -->
-
-                    <div class="modal fade" id="editModal-@s.ServiceTypeId">
-
-                        <div class="modal-dialog">
-
-                            <div class="modal-content">
-
-                                <form method="post" asp-page-handler="Edit">
-
-                                    <div class="modal-header">
-                                        <h5>Edit Service</h5>
-                                    </div>
-
-                                    <div class="modal-body">
-
-                                        <input type="hidden" name="ServiceTypeId" value="@s.ServiceTypeId" />
-
-                                        <div class="mb-2">
-                                            <label class="form-label" for="editServiceTypeName-@s.ServiceTypeId">Name</label>
-                                            <input id="editServiceTypeName-@s.ServiceTypeId" name="Name" value="@s.Name" class="form-control" />
-                                        </div>
-
-                                        <div>
-                                            <label class="form-label" for="editServiceTypeDescription-@s.ServiceTypeId">Description</label>
-                                            <textarea id="editServiceTypeDescription-@s.ServiceTypeId" name="Description" class="form-control">@s.Description</textarea>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-
-                                        <button class="btn btn-primary">
-                                            Update
-                                        </button>
-
-                                    </div>
-
-                                </form>
-
-                            </div>
-
-                        </div>
-
-                    </div>
                 }
 
             </tbody>
@@ -145,6 +99,55 @@
     </div>
 
 </div>
+
+@foreach (var s in Model.ServiceTypes)
+{
+    <!-- EDIT MODAL -->
+
+    <div class="modal fade" id="editModal-@s.ServiceTypeId">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <form method="post" asp-page-handler="Edit">
+
+                    <div class="modal-header">
+                        <h5>Edit Service</h5>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden" name="ServiceTypeId" value="@s.ServiceTypeId" />
+
+                        <div class="mb-2">
+                            <label class="form-label" for="editServiceTypeName-@s.ServiceTypeId">Name</label>
+                            <input id="editServiceTypeName-@s.ServiceTypeId" name="Name" value="@s.Name" class="form-control" />
+                        </div>
+
+                        <div>
+                            <label class="form-label" for="editServiceTypeDescription-@s.ServiceTypeId">Description</label>
+                            <textarea id="editServiceTypeDescription-@s.ServiceTypeId" name="Description" class="form-control">@s.Description</textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button class="btn btn-primary">
+                            Update
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+}
 
 
 <!-- CREATE MODAL -->

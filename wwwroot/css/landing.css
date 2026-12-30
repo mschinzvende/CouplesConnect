@@ -135,6 +135,8 @@ body { margin: 0; color: var(--landing-ink); background: var(--landing-paper); f
 .landing-contact-options small, .landing-contact-options strong { display: block; }
 .landing-contact-options small { color: #7b8396; font-size: 11px; font-weight: 650; }
 .landing-contact-options strong { margin-top: 2px; font-size: 13px; font-weight: 750; }
+.landing-contact-options a > span { flex-shrink: 0; }
+.landing-contact-options strong, .landing-policy-content a { overflow-wrap: anywhere; }
 .landing-contact-form-card { padding: clamp(25px, 3.3vw, 40px); background: #fafaff; border: 1px solid #e6e5f3; border-radius: 21px; box-shadow: 0 19px 40px rgba(48, 47, 94, .09); }
 .landing-contact-form-card label { display: block; margin-bottom: 7px; color: #39425b; font-size: 12px; font-weight: 750; }
 .landing-contact-form-card .form-control, .landing-contact-form-card .form-select { min-height: 45px; color: var(--landing-ink); background: #fff; border: 1px solid #dce0ea; border-radius: 10px; font-size: 14px; }
@@ -250,4 +252,10 @@ body { margin: 0; color: var(--landing-ink); background: var(--landing-paper); f
     .landing-policy-content { padding: 34px 25px 45px; border-radius: 0 0 18px 18px; }
     .landing-policy-content h2 { font-size: 21px; }
     .landing-policy-content p, .landing-policy-content li { font-size: 14px; }
+}
+
+@media (pointer: coarse) {
+    .landing-contact-form-card .form-control, .landing-contact-form-card .form-select {
+        font-size: 16px;
+    }
 }

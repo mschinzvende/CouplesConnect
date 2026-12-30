@@ -17,7 +17,7 @@
 
 <div class="card shadow-sm">
 
-    <div class="card-header d-flex justify-content-between bg-white">
+    <div class="card-header bg-white d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h5>Packages</h5>
 
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createModal">
@@ -25,9 +25,9 @@
         </button>
     </div>
 
-    <div class="card-body">
+    <div class="table-responsive" tabindex="0" role="region" aria-label="Packages">
 
-        <table class="table table-hover">
+        <table class="table table-hover mb-0">
 
             <thead>
                 <tr>
@@ -83,59 +83,6 @@
                         </td>
 
                     </tr>
-
-                    <!-- EDIT MODAL -->
-
-                    <div class="modal fade" id="editModal-@p.PackageId">
-
-                        <div class="modal-dialog">
-
-                            <div class="modal-content">
-
-                                <form method="post" asp-page-handler="Edit">
-
-                                    <div class="modal-header">
-                                        <h5>Edit Package</h5>
-                                    </div>
-
-                                    <div class="modal-body">
-
-                                        <input type="hidden" name="PackageId" value="@p.PackageId" />
-
-                                        <div class="mb-3">
-                                            <label class="form-label" for="editPackageName-@p.PackageId">Package name</label>
-                                            <input id="editPackageName-@p.PackageId" name="Name" value="@p.Name" class="form-control" required />
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label class="form-label" for="editPackageSessions-@p.PackageId">Sessions per month</label>
-                                            <input id="editPackageSessions-@p.PackageId" name="SessionsPerMonth" value="@p.SessionsPerMonth" type="number" min="1" class="form-control" required />
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label class="form-label" for="editPackagePrice-@p.PackageId">Price</label>
-                                            <input id="editPackagePrice-@p.PackageId" name="Price" value="@p.Price" type="number" min="0" step="0.01" class="form-control" required />
-                                            <div class="form-text">Enter the package price in the configured payment currency.</div>
-                                        </div>
-
-                                        <div class="mb-3">
-                                            <label class="form-label" for="editPackageDescription-@p.PackageId">Description</label>
-                                            <textarea id="editPackageDescription-@p.PackageId" name="Description" rows="4" class="form-control">@p.Description</textarea>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-                                        <button class="btn btn-primary">Update</button>
-                                    </div>
-
-                                </form>
-
-                            </div>
-
-                        </div>
-
-                    </div>
                 }
 
             </tbody>
@@ -145,6 +92,62 @@
     </div>
 
 </div>
+
+@foreach (var p in Model.Packages)
+{
+    <!-- EDIT MODAL -->
+
+    <div class="modal fade" id="editModal-@p.PackageId">
+
+        <div class="modal-dialog">
+
+            <div class="modal-content">
+
+                <form method="post" asp-page-handler="Edit">
+
+                    <div class="modal-header">
+                        <h5>Edit Package</h5>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="hidden" name="PackageId" value="@p.PackageId" />
+
+                        <div class="mb-3">
+                            <label class="form-label" for="editPackageName-@p.PackageId">Package name</label>
+                            <input id="editPackageName-@p.PackageId" name="Name" value="@p.Name" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="editPackageSessions-@p.PackageId">Sessions per month</label>
+                            <input id="editPackageSessions-@p.PackageId" name="SessionsPerMonth" value="@p.SessionsPerMonth" type="number" min="1" class="form-control" required />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="editPackagePrice-@p.PackageId">Price</label>
+                            <input id="editPackagePrice-@p.PackageId" name="Price" value="@p.Price" type="number" min="0" step="0.01" class="form-control" required />
+                            <div class="form-text">Enter the package price in the configured payment currency.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="editPackageDescription-@p.PackageId">Description</label>
+                            <textarea id="editPackageDescription-@p.PackageId" name="Description" rows="4" class="form-control">@p.Description</textarea>
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-primary">Update</button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+}
 
 
 <!-- CREATE MODAL -->

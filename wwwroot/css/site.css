@@ -407,6 +407,22 @@ input,
 .navbar-menu-wrapper { min-width: 0; padding-right: 18px; }
 .user-dropdown .nav-link { min-height: 58px; padding: 0 10px; }
 .user-dropdown .dropdown-menu { z-index: 1060; }
+.cc-navbar-welcome, .cc-navbar-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cc-navbar-name { max-width: clamp(8rem, 16vw, 15rem); }
+.user-menu { overflow-wrap: anywhere; }
+.page-body-wrapper > .main-panel, .main-panel .card { min-width: 0; }
+.content-wrapper { overflow-wrap: anywhere; }
+.content-wrapper img, .content-wrapper video,
+.content-wrapper iframe, .content-wrapper canvas { max-width: 100%; }
+.content-wrapper .form-control, .content-wrapper .form-select { min-width: 0; max-width: 100%; }
+.main-panel .pagination { flex-wrap: wrap; row-gap: 4px; }
+.main-panel .footer > div { flex-wrap: wrap; gap: 4px 16px; }
+.table-responsive[tabindex]:focus-visible { outline: 2px solid var(--cc-primary); outline-offset: -2px; }
 
 /* ===== BILLING ===== */
 .billing-page { max-width: 1180px; margin-inline: auto; }
@@ -449,12 +465,56 @@ input,
 .profile-feedback-error { border-color: #fecaca; background: #fef2f2; color: #991b1b; }
 .profile-feedback-error ul { margin: 5px 0 0; padding-left: 18px; }
 
-@media (max-width: 767px) {
-    .navbar-brand-wrapper { width: auto !important; padding: 0 12px !important; }
+@media (max-width: 991.98px) {
+    .navbar.default-layout-navbar { flex-wrap: nowrap; }
+    .navbar.default-layout-navbar .navbar-brand-wrapper {
+        flex: 0 0 auto;
+        width: auto;
+        padding-inline: 12px !important;
+    }
+    .navbar.default-layout-navbar .navbar-menu-wrapper {
+        flex: 1 1 auto;
+        width: auto;
+        padding-inline: 0 8px;
+    }
+    .navbar .navbar-brand-wrapper .navbar-brand.brand-logo { width: 128px !important; margin: 0; }
     .navbar .navbar-brand-wrapper .navbar-brand .cc-brand-logo { width: 128px !important; height: 40px !important; }
-    .navbar-menu-wrapper { padding-right: 4px; }
-    .user-dropdown .dropdown-menu { position: fixed !important; top: 60px !important; right: 10px !important; left: 10px !important; width: auto; min-width: 0; }
+    .navbar .navbar-brand-wrapper .brand-logo-mini, .cc-navbar-name { display: none !important; }
+    .navbar .navbar-menu-wrapper .navbar-toggler-right { min-width: 44px; min-height: 44px; }
+    .navbar .navbar-menu-wrapper .navbar-nav .nav-item.user-dropdown .dropdown-menu.navbar-dropdown {
+        position: fixed !important;
+        top: 70px !important;
+        right: 10px !important;
+        left: auto !important;
+        width: min(20rem, calc(100% - 20px));
+        min-width: 0;
+        max-height: calc(100dvh - 80px);
+        overflow-y: auto;
+        transform: none !important;
+    }
+    .page-body-wrapper > .sidebar.sidebar-offcanvas {
+        position: fixed;
+        inset: 70px -240px 0 auto;
+        max-height: none;
+        margin-top: 0 !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transition-property: right;
+        visibility: hidden;
+    }
+    .page-body-wrapper > .sidebar.sidebar-offcanvas.active { right: 0; visibility: visible; }
+    .page-body-wrapper > .main-panel {
+        width: 100%;
+        margin-left: 0;
+        transition: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .main-panel .content-wrapper { padding: 20px 16px; }
+    .main-panel .footer { padding-inline: 16px; }
     .profile-avatar-editor { align-items: flex-start; flex-direction: column; }
+    .modal-header, .modal-footer { overflow-wrap: anywhere; }
 }
 .booking-badge {
     padding: 5px 10px;
@@ -635,6 +695,12 @@ input,
    STICKY APPLICATION MENU
 ========================= */
 @media (min-width: 992px) {
+    .sidebar-icon-only .navbar .navbar-brand-wrapper {
+        justify-content: center !important;
+        padding: 0 !important;
+    }
+    .sidebar-icon-only .navbar .navbar-brand-wrapper .navbar-brand.brand-logo { display: none !important; }
+
     .page-body-wrapper > .sidebar.custom-sidebar {
         position: fixed;
         top: 70px;

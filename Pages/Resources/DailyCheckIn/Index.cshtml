@@ -874,7 +874,7 @@ LAYOUT
 
     display:grid;
 
-    grid-template-columns:280px 1fr;
+    grid-template-columns:280px minmax(0, 1fr);
 
     gap:25px;
 
@@ -1364,6 +1364,7 @@ SIDEBAR
         bottom: 15px;
         z-index: 999;
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
         gap: 20px;
@@ -1379,6 +1380,8 @@ SIDEBAR
     .dc-action-center,
     .dc-action-right {
         display: flex;
+        flex-wrap: wrap;
+        min-width: 0;
         align-items: center;
         gap: 10px;
     }
@@ -1548,16 +1551,16 @@ SIDEBAR
     RESPONSIVE
     ==================================================*/
 
-    @@media(max - width:1200px) {
+    @@media(max-width:1200px) {
         .dc-layout
 
     {
-        grid-template-columns: 250px 1fr;
+        grid-template-columns: 250px minmax(0, 1fr);
     }
 
     }
 
-    @@media(max - width:992px) {
+    @@media(max-width:992px) {
         .dc-layout
 
     {
@@ -1571,6 +1574,7 @@ SIDEBAR
     }
 
     .dc-actionbar {
+        position: static;
         flex-direction: column;
         align-items: stretch;
         gap: 15px;
@@ -1597,7 +1601,7 @@ SIDEBAR
 
     }
 
-    @@media(max - width:768px) {
+    @@media(max-width:768px) {
         .dc-hero
 
     {
